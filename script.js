@@ -20,17 +20,17 @@ document.addEventListener("DOMContentLoaded", () => {
             li.textContent = taskText;
 
             // Create remove button
-            const removeButton = document.createElement("button");
-            removeButton.textContent = "Remove";
-            removeButton.className = "remove-button";
+            const removeBtn = document.createElement("button");
+            removeBtn.textContent = "Remove";
+            removeBtn.className = "remove-btn";
 
             // Remove functionality
-            removeButton.onclick = () => {
+            removeBtn.onclick = () => {
                 taskList.removeChild(li);
             };
 
             // Append button to li, and li to list
-            li.appendChild(removeButton);
+            li.appendChild(removeBtn);
             taskList.appendChild(li);
 
             // Clear input
@@ -52,7 +52,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
-
-
 
 
