@@ -1,4 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
+    loadTasks();
+
+    function loadTasks() {
+    const storedTasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+
+    storedTasks.forEach(taskText => {
+        addTask(taskText, false); 
+    });
+}
 
     // Select DOM elements
     const addButton = document.getElementById("add-task-btn");
@@ -31,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 taskList.removeChild(li);
             };
 
+         
             // Append button to li, and li to list
             li.appendChild(removeBtn);
             taskList.appendChild(li);
@@ -43,6 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    
+
     // Event listener for button click
     addButton.addEventListener("click", addTask);
 
@@ -51,6 +63,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.key === "Enter") {
             addTask();
         }
+
+          if (save) {
+        const storedTasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+        storedTasks.push(taskText);
+        localStorage.setItem('tasks', JSON.stringify(storedTasks));
+    }
+
+    function removeTaskFromStorage(taskText) {
+    let storedTasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+
+    storedTasks = storedTasks.filter(task => task !== taskText);
+
+    localStorage.setItem('tasks', JSON.stringify(storedTasks));
+}
+
     });
 
 });
